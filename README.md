@@ -29,6 +29,15 @@ Semua konten ada di **`public/assets/js/data.js`**:
 
 Setelah mengedit, jalankan `npm run check` — tes akan memberi tahu jika ada data/gambar yang tidak valid.
 
+## Menambah kartu proyek
+
+1. (Opsional) Simpan screenshot di `public/images/`, format **WebP**:
+   - mockup HP (`device: "phone"`): rasio 1:2, mis. **780×1560**
+   - mockup laptop (`device: "laptop"`): rasio 16:10, mis. **1600×1000**
+2. Buka `public/assets/js/data.js`, salin **templat** di atas daftar `PROJECTS`, tempel di posisi yang diinginkan, lalu isi.
+3. Jalankan `npm run check` — tes akan memberi tahu jika ada isian yang tidak valid (mis. gambar tidak ditemukan, link bukan https).
+4. Commit & push → Vercel deploy otomatis.
+
 ## Menjalankan secara lokal
 
 Butuh Node.js ≥ 20.

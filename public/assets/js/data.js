@@ -26,9 +26,23 @@ export const SITE = {
 export const TESTIMONIALS = [];
 
 // ---------- Proyek ----------
-// - category: "webapp" | "pwa" | "website" | "ai" | "desktop"
-// - image: screenshot di folder images/ (kosong = mockup otomatis)
-// - links: hanya URL https:// (live, demo, repo)
+// Satu objek = satu kartu. Urutan di sini = urutan di website (6 pertama tampil
+// langsung, sisanya lewat tombol "Lihat Semua Proyek").
+//
+// Salin templat ini ke dalam daftar di bawah, lalu isi:
+// {
+//   title: "Nama Proyek",                       // wajib
+//   tagline: "Satu kalimat singkat",
+//   description: "Penjelasan lengkap (tampil di jendela detail).",  // wajib
+//   category: "webapp",                         // "webapp" | "pwa" | "website" | "ai" | "desktop"
+//   year: 2026,
+//   tech: ["Laravel", "MySQL"],                 // teknologi yang dipakai
+//   highlights: ["Fitur unggulan 1", "Fitur unggulan 2"],
+//   image: "",                                  // "images/nama.webp" (kosong = mockup otomatis)
+//   accent: "#2563eb",                          // warna kartu, format hex
+//   device: "laptop",                           // "laptop" atau "phone"
+//   links: { live: "https://...", repo: "https://github.com/..." },  // hanya https://, boleh kosong {}
+// },
 export const PROJECTS = [
   {
     title: "Arah Pasar",
@@ -41,7 +55,6 @@ export const PROJECTS = [
     highlights: ["Kripto, emas, forex & saham", "927 emiten IDX bisa dicari", "Stop loss berbasis ATR"],
     image: "",
     accent: "#2563eb",
-    icon: "chart",
     device: "laptop",
     links: { repo: "https://github.com/MadeJunindra/arah-pasar" },
   },
@@ -56,7 +69,6 @@ export const PROJECTS = [
     highlights: ["Bisa dipasang di HP", "100% offline", "Multi-rekening & multi-mata uang"],
     image: "images/keuangan.webp",
     accent: "#0f9f84",
-    icon: "wallet",
     device: "phone",
     links: { repo: "https://github.com/MadeJunindra/Keuangan" },
   },
@@ -71,7 +83,6 @@ export const PROJECTS = [
     highlights: ["Ekspor laporan PDF/JPG", "Sinkron Google Sheets", "Update otomatis"],
     image: "images/fotokopi.webp",
     accent: "#3b5bdb",
-    icon: "receipt",
     device: "phone",
     links: { repo: "https://github.com/MadeJunindra/Fotocopy_pwa" },
   },
@@ -86,7 +97,6 @@ export const PROJECTS = [
     highlights: ["Pencarian dokumen", "Draf SOP otomatis", "Login akun kantor"],
     image: "",
     accent: "#0e7490",
-    icon: "bot",
     device: "laptop",
     links: {},
   },
@@ -101,7 +111,6 @@ export const PROJECTS = [
     highlights: ["Layout strip foto", "Siap dipakai di acara"],
     image: "",
     accent: "#e8590c",
-    icon: "camera",
     device: "laptop",
     links: {},
   },
@@ -116,7 +125,6 @@ export const PROJECTS = [
     highlights: ["Domain sendiri", "Backend Laravel"],
     image: "",
     accent: "#d08a1e",
-    icon: "car",
     device: "laptop",
     links: {
       live: "https://www.sakbiksi.com",
@@ -134,7 +142,6 @@ export const PROJECTS = [
     highlights: ["Price list layanan", "Katalog produk", "Dwibahasa"],
     image: "",
     accent: "#d6336c",
-    icon: "sparkle",
     device: "phone",
     links: {},
   },
@@ -149,7 +156,6 @@ export const PROJECTS = [
     highlights: ["Ganti tema instan", "Mobile-first"],
     image: "",
     accent: "#a0703a",
-    icon: "mail",
     device: "phone",
     links: {},
   },
@@ -164,7 +170,6 @@ export const PROJECTS = [
     highlights: ["Landing page", "Konten sosial media"],
     image: "",
     accent: "#334155",
-    icon: "globe",
     device: "laptop",
     links: {},
   },
@@ -178,7 +183,6 @@ export const PROJECTS = [
     highlights: ["Galeri & fasilitas", "Pemesanan langsung"],
     image: "",
     accent: "#2f9e44",
-    icon: "home",
     device: "phone",
     links: {},
   },

@@ -2,7 +2,17 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 
+import { PROJECTS } from "../../public/assets/js/data.js";
+import { normalizeProjects } from "../../public/assets/js/lib/sanitize.js";
+import { CATEGORY_LABEL } from "../../public/assets/js/sections/works.js";
+
 const DATA_JS = readFileSync(new URL("../../public/assets/js/data.js", import.meta.url), "utf8");
+
+// Angka dihitung dari data.js → tes tetap benar saat proyek ditambah/dihapus
+const ALL = normalizeProjects(PROJECTS);
+const FIRST_PAGE = Math.min(6, ALL.length);
+const FILTER_CAT = ALL[0].category;
+const FILTER_COUNT = ALL.filter((p) => p.category === FILTER_CAT).length;
 
 /** Kumpulkan error konsol, pelanggaran CSP, dan request gagal. */
 function watchProblems(page) {
@@ -85,27 +95,30 @@ test.describe("Karya", () => {
   });
 
   test("filter menampilkan kategori yang benar", async ({ page }) => {
-    const pwa = page.locator('#filters button[data-cat="pwa"]');
-    await pwa.click();
-    await expect(pwa).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#works .work")).toHaveCount(2);
-    for (const text of await page.locator("#works .work small").allTextContents()) expect(text).toContain("PWA");
+    const btn = page.locator(`#filters button[data-cat="${FILTER_CAT}"]`);
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#works .work")).toHaveCount(FILTER_COUNT);
+    for (const text of await page.locator("#works .work-meta small").allTextContents()) {
+      expect(text).toContain(CATEGORY_LABEL[FILTER_CAT]);
+    }
     await page.locator('#filters button[data-cat="all"]').click();
-    await expect(page.locator("#works .work")).toHaveCount(6);
+    await expect(page.locator("#works .work")).toHaveCount(FIRST_PAGE);
   });
 
   test("tombol 'Lihat Semua' menampilkan semua proyek", async ({ page }) => {
+    test.skip(ALL.length <= 6, "proyek ≤ 6: tombol memang tidak tampil");
     await page.locator("#moreBtn").click();
-    await expect(page.locator("#works .work")).toHaveCount(10);
+    await expect(page.locator("#works .work")).toHaveCount(ALL.length);
     await expect(page.locator("#moreBtn")).toBeHidden();
   });
 
   test("modal detail: buka, tutup dengan Escape, fokus kembali", async ({ page }) => {
-    const card = page.locator("#works .work").nth(1);
+    const card = page.locator("#works .work").first();
     await card.click();
     const modal = page.locator("#modal");
     await expect(modal).toBeVisible();
-    await expect(modal.locator("#modalTitle")).toHaveText("Catatan Keuangan");
+    await expect(modal.locator("#modalTitle")).toHaveText(ALL[0].title);
     await expect(modal.locator(".modal-close")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(modal).toBeHidden();
